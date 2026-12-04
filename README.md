@@ -18,6 +18,8 @@
 python -m quotation_agent examples/sample_quote.json --output quote.md
 ```
 
+Use `--format csv` for a spreadsheet-friendly export.
+
 The input has two parts: `items` and `charges`. A charge can be a fixed amount or a percentage of the item subtotal.
 
 ## Important limitation
