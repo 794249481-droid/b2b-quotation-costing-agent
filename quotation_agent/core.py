@@ -1,3 +1,5 @@
+import csv
+import io
 import json
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -47,4 +49,17 @@ def render_markdown(result):
 
 def render_json(result):
     return json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+
+
+def render_csv(result):
+    buffer = io.StringIO()
+    writer = csv.writer(buffer)
+    writer.writerow(["item", "quantity", "unit_price", "total"])
+    for item in result["items"]:
+        writer.writerow([item["name"], item["quantity"], item["unit_price"], item["total"]])
+    writer.writerow([])
+    writer.writerow(["subtotal", result["subtotal"]])
+    writer.writerow(["additional_charges", result["charge_total"]])
+    writer.writerow(["grand_total", result["total"]])
+    return buffer.getvalue()
 
