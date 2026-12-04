@@ -20,5 +20,7 @@ python -m quotation_agent examples/sample_quote.json --output quote.md
 - 每件平均价
 - 待确认参数提醒
 
+使用 `--format csv` 可以导出到表格软件继续处理。
+
 公开项目或分享给客户前，请替换示例数据，并检查币种、税费、运输条款和报价有效期。
 
