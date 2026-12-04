@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "items": [
+    {"name": "Sample configurable product", "quantity": 50, "unit_price": 120}
+  ],
+  "charges": [
+    {"name": "Packaging", "kind": "fixed", "value": 250},
+    {"name": "Tax estimate", "kind": "percent", "value": 5}
+  ],
+  "needs_confirmation": ["freight term", "quote validity", "final tax treatment"]
+}
+
